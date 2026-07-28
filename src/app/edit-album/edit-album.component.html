@@ -1,0 +1,70 @@
+<div class="container mt-4">
+  <p *ngIf="isLoading">Loading album&hellip;</p>
+
+  <p *ngIf="!isLoading && !album" class="text-muted">Album not found.</p>
+
+  <div *ngIf="album as a">
+    <div *ngIf="!wasSubmitted">
+      <h3>Edit Album</h3>
+      <form (ngSubmit)="onSubmit()" #editForm="ngForm">
+        <div class="form-group">
+          <label for="artist">Artist</label>
+          <input id="artist" type="text" class="form-control" required [(ngModel)]="a.artist" name="artist">
+        </div>
+        <div class="form-group">
+          <label for="album">Album</label>
+          <input id="album" type="text" class="form-control" required [(ngModel)]="a.title" name="title">
+        </div>
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea id="description" rows="3" class="form-control" required [(ngModel)]="a.description"
+            name="description"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="year">Year</label>
+          <input id="year" type="number" class="form-control" required [(ngModel)]="a.year" name="year">
+        </div>
+        <div class="form-group">
+          <label for="image">Image Filename</label>
+          <input id="image" type="text" class="form-control" [(ngModel)]="a.image" name="image">
+        </div>
+
+        <h5 class="mt-4">Tracks</h5>
+        <p class="text-muted small">
+          The API updates existing tracks only &mdash; adding or removing tracks here will not be saved.
+        </p>
+        <table class="table table-sm align-middle">
+          <thead>
+            <tr>
+              <th scope="col" style="width:3rem">#</th>
+              <th scope="col">Title</th>
+              <th scope="col">Video</th>
+              <th scope="col">Lyrics</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let track of a.tracks; let i = index">
+              <td>{{ track.number ? track.number : i + 1 }}</td>
+              <td><input type="text" class="form-control form-control-sm" [(ngModel)]="track.title"
+                  [name]="'trackTitle' + i"></td>
+              <td><input type="text" class="form-control form-control-sm" [(ngModel)]="track.video"
+                  [name]="'trackVideo' + i"></td>
+              <td><input type="text" class="form-control form-control-sm" [(ngModel)]="track.lyrics"
+                  [name]="'trackLyrics' + i"></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a class="btn btn-link" [routerLink]="['/list-albums']" [queryParams]="{ artist: a.artist }">Cancel</a>
+      </form>
+    </div>
+
+    <div *ngIf="wasSubmitted">
+      <div *ngIf="status === 0" class="alert alert-success">Album was updated successfully.</div>
+      <div *ngIf="status !== 0" class="alert alert-danger">There was an error updating the album.</div>
+      <a class="btn btn-primary" [routerLink]="['/display', a.albumId]">View Album</a>
+      <a class="btn btn-link" [routerLink]="['/list-albums']" [queryParams]="{ artist: a.artist }">Back to Albums</a>
+    </div>
+  </div>
+</div>

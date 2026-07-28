@@ -1,0 +1,51 @@
+<div class="container mt-4">
+  <p *ngIf="isLoading">Loading album&hellip;</p>
+
+  <p *ngIf="!isLoading && !album" class="text-muted">Album not found.</p>
+
+  <div *ngIf="album as a">
+    <div class="row">
+      <div class="col-md-4">
+        <img *ngIf="a.image" [src]="a.image" class="img-fluid rounded" [alt]="a.title">
+      </div>
+      <div class="col-md-8">
+        <h3>{{ a.title }}</h3>
+        <h5 class="text-muted">{{ a.artist }} &middot; {{ a.year }}</h5>
+        <p>{{ a.description }}</p>
+
+        <a class="btn btn-sm btn-secondary" [routerLink]="['/edit', a.artist, a.albumId]">Edit</a>
+        <a class="btn btn-sm btn-danger ms-1" [routerLink]="['/delete', a.artist, a.albumId]">Delete</a>
+      </div>
+    </div>
+
+    <h5 class="mt-4">Tracks</h5>
+    <table class="table table-striped">
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">Title</th>
+          <th scope="col">Video</th>
+          <th scope="col">Lyrics</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let track of a.tracks; let i = index">
+          <td>{{ track.number ? track.number : i + 1 }}</td>
+          <td>{{ track.title }}</td>
+          <td>
+            <a *ngIf="track.video" [href]="track.video" target="_blank">Watch</a>
+            <span *ngIf="!track.video" class="text-muted">&mdash;</span>
+          </td>
+          <td>
+            <span *ngIf="track.lyrics">{{ track.lyrics }}</span>
+            <span *ngIf="!track.lyrics" class="text-muted">&mdash;</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <a class="btn btn-link ps-0" [routerLink]="['/list-albums']" [queryParams]="{ artist: a.artist }">
+      &laquo; Back to {{ a.artist }}
+    </a>
+  </div>
+</div>

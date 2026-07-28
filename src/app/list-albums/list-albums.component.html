@@ -1,0 +1,29 @@
+<div class="container mt-4">
+  <h3>{{ artist ? artist : 'All Albums' }}</h3>
+
+  <p *ngIf="isLoading">Loading albums&hellip;</p>
+
+  <p *ngIf="!isLoading && albums.length === 0" class="text-muted">
+    No albums found.
+  </p>
+
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let album of albums">
+      <div class="card h-100">
+        <img *ngIf="album.image" [src]="album.image" class="card-img-top" [alt]="album.title">
+        <div class="card-body">
+          <h5 class="card-title">{{ album.title }}</h5>
+          <h6 class="card-subtitle mb-2 text-muted">{{ album.artist }} &middot; {{ album.year }}</h6>
+          <p class="card-text">{{ album.tracks.length }} track(s)</p>
+        </div>
+        <div class="card-footer bg-transparent">
+          <a class="btn btn-sm btn-primary" [routerLink]="['/display', album.albumId]">View</a>
+          <a class="btn btn-sm btn-secondary ms-1" [routerLink]="['/edit', album.artist, album.albumId]">Edit</a>
+          <a class="btn btn-sm btn-danger ms-1" [routerLink]="['/delete', album.artist, album.albumId]">Delete</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a class="btn btn-link ps-0" routerLink="/list-artists">&laquo; Back to Artists</a>
+</div>

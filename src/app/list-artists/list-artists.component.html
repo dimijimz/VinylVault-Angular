@@ -1,0 +1,9 @@
+<div class="container mt-4">
+  <h3>Artists</h3>
+  <ul class="list-group">
+    <li class="list-group-item" *ngFor="let artist of artists" (click)="onSelectArtist(artist)"
+        [class.active]="artist === selectedArtist" style="cursor: pointer;">
+      {{ artist.artist }}
+    </li>
+  </ul>
+</div>

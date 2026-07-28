@@ -1,0 +1,34 @@
+<div class="container mt-4">
+  <p *ngIf="isLoading">Loading album&hellip;</p>
+
+  <p *ngIf="!isLoading && !album" class="text-muted">Album not found.</p>
+
+  <div *ngIf="album as a">
+    <div *ngIf="!wasDeleted">
+      <h3>Delete Album</h3>
+      <div class="alert alert-warning">
+        Are you sure you want to delete <strong>{{ a.title }}</strong> by {{ a.artist }} ({{ a.year }})?
+        This will also remove its {{ a.tracks.length }} track(s) and cannot be undone.
+      </div>
+
+      <div class="row mb-3">
+        <div class="col-md-3">
+          <img *ngIf="a.image" [src]="a.image" class="img-fluid rounded" [alt]="a.title">
+        </div>
+        <div class="col-md-9">
+          <p>{{ a.description }}</p>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-danger" (click)="onDelete()">Delete Album</button>
+      <a class="btn btn-link" [routerLink]="['/list-albums']" [queryParams]="{ artist: a.artist }">Cancel</a>
+    </div>
+
+    <div *ngIf="wasDeleted">
+      <div *ngIf="status === 0" class="alert alert-success">Album was deleted successfully.</div>
+      <div *ngIf="status !== 0" class="alert alert-danger">There was an error deleting the album.</div>
+      <a class="btn btn-primary" [routerLink]="['/list-albums']" [queryParams]="{ artist: artist }">Back to Albums</a>
+      <a class="btn btn-link" routerLink="/list-artists">Back to Artists</a>
+    </div>
+  </div>
+</div>
